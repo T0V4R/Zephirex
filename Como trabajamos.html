@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Zaphirex</title>
+<style>
+    body {
+        background-color: #ffffff;
+        font-family: 'Avenir', Helvetica, Arial, sans-serif;
+        user-select: none;
+    }
+    .navbar {
+        background-color: #000000 !important;
+        min-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        display: flex;
+        align-items: center;
+    }
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        margin-right: 32px;
+    }
+    .navbar-logo {
+        height: auto;
+        width: auto;
+        max-height: 140px;
+        max-width: 250px;
+    }
+    .navbar-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        height: 100%;
+    }
+    .navbar-link {
+        color: #b0b0b0;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s, color 0.2s;
+    }
+    .navbar-link:hover, .navbar-link:focus {
+        color: #ffffff;
+        background: #222;
+        text-decoration: none;
+    }
+    .nav-divider {
+        width: 1px;
+        height: 24px;
+        background: #444;
+        margin: 0 8px;
+        align-self: center;
+    }
+    h2 {
+        text-align: center;
+        margin-top: 30px;
+    }
+    .main-img {
+        display: block;
+        margin: 20px auto;
+        max-width: 500px;
+        width: 100%;
+        height: auto;
+    }
+
+    .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+    margin-left: 24px;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+    .navbar-brand{
+        margin-right: -200px;
+    }
+
+    .container-fluid {
+        padding-left: 20px;
+        padding-right: 20px;
+        }
+
+    .search-input:-webkit-autofill,
+    .search-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #2e2e2e inset !important;
+    box-shadow: 0 0 0 1000px #292929 inset !important;
+    -webkit-text-fill-color: #2e2e2e !important;
+    }
+
+    .search-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 38px;
+        justify-content: center;
+    }
+
+    .search-input {
+        width: 0;
+        padding: 0;
+        border: none;
+        transition: width 0.3s ease, padding 0.3s ease, background 0.3s ease, color 0.3s ease;
+        background: transparent;
+        color: transparent;
+        outline: none;
+        font-size: 1rem;
+    }
+
+    .search-input:focus {
+        width: 220px;
+        padding: 6px 10px;
+        background: #2e2e2e;
+        color: #aaaaaa;
+        border: 1px solid #aaaaaa;
+        border-radius: 4px;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 0;
+        color: #2e2e2e;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: color 0.2s;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+    }
+
+    .search-icon:hover {
+        color: #000000;
+    }
+
+    .search-input:focus ~ .search-icon {
+        display: none;
+    }
+
+    .language-switch {
+        padding: 8px 15px;
+        background-color: #333;
+        color: #b0b0b0;
+        border: 1px solid #444;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-left: 20px;
+        border-radius: 15px;
+    }
+
+    .language-switch:hover {
+        background-color: #444;
+        color: #ffffff;
+        border-radius: 15px;
+    }
+
+    .search-input[list]::-webkit-calendar-picker-indicator {
+        display: none;
+    }
+
+    #sugerencias {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 220px;
+        background-color: #f0f0f0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #sugerencias option {
+        background-color: #f0f0f0;
+        color: #333;
+        font-family: Arial, sans-serif;
+        padding: 8px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    
+
+    footer {
+        background-color: #000000;
+        color: #ffffff;
+        padding: 40px 20px;
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        font-size: 0.9rem;
+    }
+
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .footer-logo {
+        max-width: 100px;
+        margin-bottom: 10px;
+    }
+
+    .footer-section {
+        flex: 1;
+        margin: 0 20px;
+    }
+
+    .footer-section h4 {
+        color: #ffffff;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-section ul li {
+        margin-bottom: 8px;
+    }
+
+    .footer-section ul li a {
+        color: #b0b0b0;
+        text-decoration: none;
+    }
+
+    .footer-section ul li a:hover {
+        color: #ffffff;
+    }
+
+    .footer-contact p {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+    }
+
+    .footer-contact svg {
+        margin-right: 8px;
+        fill: #b0b0b0;
+    }
+
+    .footer-social {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .footer-social a {
+        color: #b0b0b0;
+        margin: 0 10px;
+        font-size: 1.2rem;
+    }
+
+    .footer-social a:hover {
+        color: #ffffff;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #333;
+        padding-top: 20px;
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    .footer-bottom-left {
+        flex: 1;
+    }
+
+    .footer-bottom-center {
+        flex: 1;
+        text-align: center;
+    }
+
+    .footer-bottom-right {
+        flex: 1;
+        text-align: right;
+    }
+
+    .social-icons a {
+        margin: 0 5px;
+        color: #b0b0b0;
+        font-size: 1.5rem;
+        text-decoration: none;
+    }
+
+    .social-icons a:hover {
+        color: #ffffff;
+    }
+
+    /* How we work section */
+    .how-we-work {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 28px;
+        background: linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(7,16,34,0.06);
+    }
+
+    .how-we-work h1 { margin-top: 0; font-size: 2rem; color: #071022; }
+    .how-we-work p.lead { color: #334; font-size: 1.05rem; margin-bottom: 18px; }
+
+    .hw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .hw-card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 8px 20px rgba(7,16,34,0.04); }
+    .hw-step { display:flex; gap:12px; align-items:flex-start; }
+    .hw-number { background:#071022; color:#fff; width:44px; height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+    .hw-title { font-weight:700; margin:0 0 6px 0; }
+    .hw-list { margin:0 0 0 16px; color:#333; }
+
+    .commitment { margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; }
+    .commitment .c-box { flex:1 1 300px; background:#f6fbf7; padding:12px; border-radius:8px; }
+
+    @media (max-width:900px){ .hw-grid { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container-fluid d-flex align-items-center">
+    <a class="navbar-brand" href="#">
+      <img src="Guapisimos2.0.png" alt="Logo" class="navbar-logo">
+    </a>
+    <div class="navbar-links justify-content-center flex-grow-1">
+      <a href="Quienes somos.html" class="navbar-link" data-translate>Quiénes somos</a>
+      <div class="nav-divider"></div>
+      <a href="Catalogo.html" class="navbar-link" data-translate>Catalogo</a>
+      <div class="nav-divider"></div>
+      <a href="Redes Sociales.html" class="navbar-link" data-translate>Redes sociales</a>
+      <div class="nav-divider"></div>
+      <a href="pruebas (2).html" class="navbar-link" data-translate>Inicio</a>
+      <div class="nav-divider"></div>
+      <a href="Contactanos.html" class="navbar-link" data-translate>Contacto</a>
+    </div>
+    <div class="d-flex align-items-center">
+        <nav class="navbar bg-body-tertiary">
+            <div class="container-fluid">
+                <form class="d-flex" role="search" method="GET" action="https://www.ejemplo.com/" id="searchForm">
+                    <div class="search-container">
+                        <input name="q" id="search-q" class="search-input" type="search" placeholder="Buscar" aria-label="Buscar" list="sugerencias" oninput="translateSearch()">
+                        <label for="search-q" class="search-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                                <line x1="12" y1="12" x2="18" y2="18" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </label>
+                    </div>
+                    <datalist id="sugerencias">
+                        <option value="manzana">
+                        <option value="mandarina">
+                        <option value="mango">
+                        <option value="melón">
+                        <option value="pera">
+                        <option value="piña">
+                        <option value="plátano">
+                        <option value="uva">
+                    </datalist>
+                </form>
+            </div>
+        </nav>
+        <select class="language-switch" name="language" onchange="translatePage()">
+            <option value="es" selected>Español</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+  </div>
+</nav>
+    <section class="how-we-work" aria-labelledby="how-title">
+        <h1 id="how-title">Cómo trabajamos</h1>
+        <p class="lead">Diseñamos e implementamos proyectos de energía renovable con un enfoque práctico: eficiencia técnica, sostenibilidad ambiental y beneficio social. Nuestro proceso está dividido en fases claras para garantizar resultados medibles y transparencia en cada paso.</p>
+
+        <div class="hw-grid">
+            <div class="hw-card">
+                <div class="hw-step">
+                    <div class="hw-number">1</div>
+                    <div>
+                        <p class="hw-title">Evaluación y diagnóstico</p>
+                        <ul class="hw-list">
+                            <li>Medición de recurso (viento/agua) y estudios de viabilidad.</li>
+                            <li>Análisis técnico-ambiental y social.</li>
+                            <li>Diálogo con comunidades y actores locales.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hw-card">
+                <div class="hw-step">
+                    <div class="hw-number">2</div>
+                    <div>
+                        <p class="hw-title">Diseño y planificación</p>
+                        <ul class="hw-list">
+                            <li>Modelado y dimensionamiento de plantas y equipos.</li>
+                            <li>Plan logístico, permisos y cronograma detallado.</li>
+                            <li>Evaluación económica y de riesgos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hw-card">
+                <div class="hw-step">
+                    <div class="hw-number">3</div>
+                    <div>
+                        <p class="hw-title">Construcción y puesta en marcha</p>
+                        <ul class="hw-list">
+                            <li>Montaje con materiales durables y controles de calidad.</li>
+                            <li>Pruebas de seguridad y rendimiento antes de la conexión.</li>
+                            <li>Capacitación local para operación inicial y transferencia tecnológica.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hw-card">
+                <div class="hw-step">
+                    <div class="hw-number">4</div>
+                    <div>
+                        <p class="hw-title">Operación y mantenimiento</p>
+                        <ul class="hw-list">
+                            <li>Monitoreo continuo con sistemas inteligentes.</li>
+                            <li>Mantenimiento preventivo y correctivo planificado.</li>
+                            <li>Actualizaciones y mejoras tecnológicas periódicas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="commitment">
+            <div class="c-box">
+                <strong>Compromiso ambiental</strong>
+                <p style="margin:6px 0 0;">Reforestación, manejo responsable de cuencas y prácticas que reducen el impacto en cada intervención.</p>
+            </div>
+            <div class="c-box">
+                <strong>Compromiso social</strong>
+                <p style="margin:6px 0 0;">Programas de formación y contratación local para maximizar el beneficio comunitario.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:18px;">
+            <h3 style="margin:8px 0;">Impacto y metas</h3>
+            <p class="hw-list" style="margin:0 0 10px 16px;">Hemos llevado soluciones renovables a comunidades y empresas, con crecimiento sostenido en capacidad instalada; seguimos trabajando para ampliar cobertura y eficiencia.</p>
+            <ul class="hw-list">
+                <li>Explorar fuentes complementarias (solar, almacenamiento) donde aporten valor.</li>
+                <li>Ampliar operaciones a nuevas regiones con planes escalables y responsables.</li>
+            </ul>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <img src="Guapisimos2.0.png" alt="Logo" class="footer-logo">
+                <p data-translate>Somos distribuidores de equipos especializados en energia eolica</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate>Menú</h4>
+                <ul>
+                    <li><a href="Quienes somos.html" data-translate>Quiénes somos</a></li>
+                    <li><a href="Catalogo.html" data-translate>Catalogo</a></li>
+                    <li><a href="Redes Sociales.html" data-translate>Redes sociales</a></li>
+                    <li><a href="pruebas (2).html" data-translate>Inicio</a></li>
+                    <li><a href="Contactanos.html" data-translate>Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-contact">
+                <h4 data-translate>Contacto</h4>
+                <p>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 0H2C0.9 0 0 0.9 0 2V14C0 15.1 0.9 16 2 16H14C15.1 16 16 15.1 16 14V2C16 0.9 15.1 0 14 0ZM14 14H2V2H14V14Z" fill="currentColor"/>
+                    </svg>
+                    <span data-translate>Envíanos un correo</span>: 24140503@plantelazteca.edu.mx
+                </p>
+                <p>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.6667 11.3333V14C14.6667 14.3536 14.5262 14.6928 14.2761 14.9428C14.0261 15.1929 13.687 15.3333 13.3333 15.3333C5.87181 15.3333 0.666748 10.1283 0.666748 2.66667C0.666748 2.31304 0.807121 1.97391 1.05716 1.72386C1.3072 1.47382 1.64634 1.33333 2.00008 1.33333H4.66675C4.84356 1.33333 5.01313 1.40357 5.13815 1.5286C5.26318 1.65362 5.33341 1.82319 5.33341 2V3.33333C5.33341 3.51014 5.26318 3.67972 5.13815 3.80474C5.01313 3.92976 4.84356 4 4.66675 4C4.48008 4.61333 4.33341 5.24 4.33341 6C4.33341 6.17681 4.40365 6.34638 4.52868 6.47141C4.6537 6.59643 4.82327 6.66667 5.00008 6.66667H6.33341C7.09341 6.66667 7.72008 6.52 8.33341 6.33333V11.6667C8.33341 11.8435 8.40365 12.013 8.52868 12.1381C8.6537 12.2631 8.82327 12.3333 9.00008 12.3333C9.76008 12.3333 10.3867 12.1867 11.0001 12V14.6667C11.0001 14.8435 11.0703 15.013 11.1953 15.1381C11.3203 15.2631 11.4899 15.3333 11.6667 15.3333H14.6667Z" fill="currentColor"/>
+                    </svg>
+                    <span data-translate>¡Contáctanos hoy!</span> +52 5658733466
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-left">
+            </div>
+            <div class="footer-bottom-center">
+                Zaphirex © Todos los derechos reservados. Copyright © 2025.<br>
+                <span data-translate>Desarrollado por</span>: Ernesto Antonio Tovar 
+            </div>
+            <div class="footer-bottom-right">
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
